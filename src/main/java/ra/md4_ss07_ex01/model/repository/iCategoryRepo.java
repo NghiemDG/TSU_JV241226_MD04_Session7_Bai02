@@ -11,7 +11,14 @@ import java.util.List;
 
 @Repository
 public interface iCategoryRepo {
-    public List<Category> findAll();
-    public void save(Category category);
-    public List<Category> findByName(String name);
+    List<Category> findAll();
+
+    void save(Category category);
+
+    List<Category> findByName(String name);
+
+    void delete(long id);
+
+    void update(Category category);
+    Category findById(long id);
 }

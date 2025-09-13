@@ -23,7 +23,7 @@ public class CategoryController {
 
     @GetMapping("/add")
     public String addCategory(Model model) {
-        model.addAttribute("categories", new Category());
+        model.addAttribute("category", new Category());
         return "addCategory";
     }
 
@@ -41,4 +41,27 @@ public class CategoryController {
         return "redirect:/categories";
     }
 
+    @GetMapping("/edit/{id}")
+    public String editCategory(@PathVariable("id") long id, Model model) {
+        model.addAttribute("category", categoryService.findById(id));
+        return "editCategory";
+    }
+
+    @PostMapping("/edit/{id}")
+    public String editCategory(@ModelAttribute("category") Category category, Model model) {
+        if (category.getCateName().trim().isEmpty()) {
+            model.addAttribute("emptyError", true);
+            return "editCategory";
+        } else if (!categoryService.findByCategoryName(category.getCateName()).isEmpty()) {
+            model.addAttribute("existError", true);
+            return "editCategory";
+        }
+        categoryService.update(category);
+        return "redirect:/categories";
+    }
+    @GetMapping("/delete/{id}")
+    public String deleteCategory(@PathVariable("id") long id, Model model) {
+        categoryService.delete(id);
+        return "redirect:/categories";
+    }
 }

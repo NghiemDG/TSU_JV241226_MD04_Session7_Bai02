@@ -22,13 +22,6 @@
         <h1>Quản Lý Danh Mục</h1>
     </div>
 
-    <!-- Thông tin tổng quan -->
-    <div class="info-card">
-        <h3>Thống Kê</h3>
-        <p>Tổng số danh mục: <strong>25</strong> | Đang hoạt động: <strong>20</strong> | Tạm dừng: <strong>5</strong>
-        </p>
-    </div>
-
     <!-- Toolbar -->
     <div class="toolbar">
         <div class="search-box">
@@ -66,9 +59,8 @@
                     <td><span class="status-badge ${c.status? "status-active" : "status-inactive"}">${c.status ? "Hoạt động" : "Không hoạt động"} </span></td>
                     <td>
                         <div class="action-buttons">
-                            <a href="viewCategory.html?id=1" class="btn btn-primary btn-sm">Xem</a>
-                            <a href="editCategory.html?id=1" class="btn btn-success btn-sm">Sửa</a>
-                            <button class="btn btn-danger btn-sm">Xóa</button>
+                            <a href="categories/edit/${c.cateId}" class="btn btn-success btn-sm">Sửa</a>
+                            <a href="categories/delete/${c.cateId}" onclick="return confirm('Bạn có chắc muốn xóa danh mục ${c.cateName} không?')" class="btn btn-danger btn-sm">Xóa</a>
                         </div>
                     </td>
                 </tr>

@@ -49,4 +49,43 @@ public class CategoryRepoImpl implements iCategoryRepo {
         session.close();
         return categories;
     }
+
+    @Override
+    public void delete(long id) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        try{
+            Category category = session.get(Category.class, id);
+            if (category != null) {
+                session.delete(category);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            tx.rollback();
+        } finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public void update(Category category) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        try{
+            session.update(category);
+            tx.commit();
+        } catch (Exception e) {
+            tx.rollback();
+        } finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public Category findById(long id) {
+        Session session = sessionFactory.openSession();
+        Category category = session.get(Category.class, id);
+        session.close();
+        return category;
+    }
 }
